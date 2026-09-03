@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import './Navbar.css'
+import { useLeadForm } from '../lib/leadFormContext'
+import { track } from '../lib/analytics'
 
 const NAV_LINKS = [
   { label: 'Product', href: '#top' },
@@ -13,6 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const openLeadForm = useLeadForm()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -58,9 +61,16 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a className="navbar__cta button button--primary" href="#book-demo">
+          <button
+            type="button"
+            className="navbar__cta button button--primary"
+            onClick={() => {
+              track('CTA_CLICK', { ctaKey: 'navbar_demo' })
+              openLeadForm()
+            }}
+          >
             Book a Demo
-          </a>
+          </button>
 
           <button
             className="navbar__toggle"
@@ -85,9 +95,17 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a className="button button--primary" href="#book-demo" onClick={closeMenu}>
+            <button
+              type="button"
+              className="button button--primary"
+              onClick={() => {
+                closeMenu()
+                track('CTA_CLICK', { ctaKey: 'mobile_menu_demo' })
+                openLeadForm()
+              }}
+            >
               Book a Demo
-            </a>
+            </button>
           </div>
         </div>
       )}

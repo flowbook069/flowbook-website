@@ -1,4 +1,5 @@
 import './Footer.css'
+import { track } from '../lib/analytics'
 
 const PRODUCT_LINKS = [
   { label: 'Product', href: '#top' },
@@ -46,8 +47,18 @@ export default function Footer() {
           </div>
           <div>
             <h2>Contact</h2>
-            <a href="mailto:flowbook069@gmail.com">Email Us</a>
-            <a href="tel:+919263776955">Call 92637 76955</a>
+            <a
+              href="mailto:flowbook069@gmail.com"
+              onClick={() => track('EMAIL_CLICK', { ctaKey: 'footer_email' })}
+            >
+              Email Us
+            </a>
+            <a
+              href="tel:+919263776955"
+              onClick={() => track('PHONE_CLICK', { ctaKey: 'footer_phone' })}
+            >
+              Call 92637 76955
+            </a>
           </div>
         </div>
       </div>

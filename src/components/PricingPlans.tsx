@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import './PricingPlans.css'
+import { useLeadForm } from '../lib/leadFormContext'
+import { track } from '../lib/analytics'
 
 type PlanKey = 'basics' | 'pro' | 'plus'
 type Billing = 'annual' | 'monthly'
@@ -200,8 +202,9 @@ function getQuizResult(quiz: QuizState): { plan: PlanKey; reason: string } {
 const getPlanName = (key: PlanKey) => PLANS.find((plan) => plan.key === key)?.name ?? 'FlowBook Pro'
 
 export default function PricingPlans() {
+  const openLeadForm = useLeadForm()
   const [billing, setBilling] = useState<Billing>('annual')
-  const [highlightedPlan, setHighlightedPlan] = useState<PlanKey>('pro')
+  const [highlightedPlan, _setHighlightedPlan] = useState<PlanKey>('pro')
   const [openGroups, setOpenGroups] = useState<string[]>(['Core Operations'])
   const [quiz, setQuiz] = useState<QuizState>({
     devices: 'one',
@@ -270,9 +273,16 @@ export default function PricingPlans() {
               </div>
               <div className="pricing__devices">{plan.devices}</div>
 
-              <a className="pricing__cta" href="mailto:flowbook069@gmail.com">
+              <button
+                type="button"
+                className="pricing__cta"
+                onClick={() => {
+                  track('CTA_CLICK', { ctaKey: `pricing_${plan.key}`, planCode: plan.key === 'plus' ? 'pro_plus' : plan.key })
+                  openLeadForm(plan.key === 'plus' ? 'pro_plus' : plan.key)
+                }}
+              >
                 {plan.cta}
-              </a>
+              </button>
 
               <div className="pricing__list">
                 <span>Includes</span>

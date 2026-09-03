@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import './Hero.css'
+import { useLeadForm } from '../lib/leadFormContext'
+import { track } from '../lib/analytics'
 
 type Feature = {
   label: string
@@ -199,6 +201,7 @@ export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0)
   const sectionRef = useRef<HTMLElement>(null)
   const active = FEATURES[activeIndex]
+  const openLeadForm = useLeadForm()
 
   useScrollProgress(sectionRef)
 
@@ -214,13 +217,28 @@ export default function Hero() {
             </p>
 
             <div className="hero__actions">
-              <a className="button button--primary" href="#book-demo">
+              <button
+                type="button"
+                className="button button--primary"
+                onClick={() => {
+                  track('CTA_CLICK', { ctaKey: 'hero_book_demo' })
+                  openLeadForm()
+                }}
+              >
                 Book a Demo
-              </a>
-              <a className="button button--outline" href="#plans">
+              </button>
+              <a
+                className="button button--outline"
+                href="#plans"
+                onClick={() => track('CTA_CLICK', { ctaKey: 'hero_view_plans' })}
+              >
                 View Plans
               </a>
-              <a className="button button--accent" href="#smart-crm">
+              <a
+                className="button button--accent"
+                href="#smart-crm"
+                onClick={() => track('CTA_CLICK', { ctaKey: 'hero_see_crm' })}
+              >
                 See Smart CRM
               </a>
             </div>
