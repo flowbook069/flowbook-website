@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/admin", "destination": "https://flowbook-ebon.vercel.app/admin" },
+    { "source": "/admin/:path*", "destination": "https://flowbook-ebon.vercel.app/admin/:path*" }
+  ]
+}
